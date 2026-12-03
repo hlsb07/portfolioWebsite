@@ -360,7 +360,11 @@ svg { vertical-align: middle; }
 .statement-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
 .statement-card { flex: 1 1 clamp(260px, 32%, 420px); }
 .statement-card { padding: 0; background-color: var(--line); border-radius: 14px;}
-.statement-card h3 { margin: .9rem 1rem .4rem; }
+.statement-card h3 { display: flex; align-items: center; gap: .5rem; margin: .9rem 1rem .4rem; }
+/* Platz für zwei Zeilen, damit der Text in allen Karten auf gleicher Höhe beginnt */
+@media (min-width: 769px) {
+  .statement-card h3 { min-height: 2lh; }
+}
 .statement-card p { margin: 0 1rem 1rem; color: var(--muted); }
 .statement-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0; }
 
