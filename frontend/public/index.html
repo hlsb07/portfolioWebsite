@@ -8,93 +8,8 @@
     <title>Portfolio - Jan Hülsbrink</title>
     <meta name="description" content="One-Page Portfolio: Projekte, Lebenslauf und Kontakt. Vom SPS/PLC-Programmierer zum Web-/Frontend-Entwickler." />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <style>
-      /* GDPR Consent Banner Styles */
-      .consent-banner {
-        position: fixed;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        background: #fff;
-        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
-        padding: 20px;
-        z-index: 10000;
-        border-top: 3px solid #667eea;
-      }
+    <link rel="stylesheet" href="styles.css?v=20261210-2" />
 
-      .consent-content {
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .consent-content h3 {
-        margin: 0 0 10px 0;
-        font-size: 18px;
-        color: #333;
-      }
-
-      .consent-content p {
-        margin: 0 0 15px 0;
-        font-size: 14px;
-        color: #666;
-        line-height: 1.5;
-      }
-
-      .consent-content a {
-        color: #667eea;
-        text-decoration: underline;
-      }
-
-      .consent-buttons {
-        display: flex;
-        gap: 10px;
-      }
-
-      .consent-btn {
-        padding: 12px 24px;
-        font-size: 14px;
-        font-weight: 600;
-        border: none;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.3s;
-      }
-
-      .consent-accept {
-        background: #667eea;
-        color: white;
-      }
-
-      .consent-accept:hover {
-        background: #5568d3;
-      }
-
-      .consent-reject {
-        background: #e0e0e0;
-        color: #333;
-      }
-
-      .consent-reject:hover {
-        background: #d0d0d0;
-      }
-
-      @media (max-width: 768px) {
-        .consent-banner {
-          padding: 15px;
-        }
-
-        .consent-buttons {
-          flex-direction: column;
-        }
-
-        .consent-btn {
-          width: 100%;
-        }
-
-      }
-    </style>
   </head>
   <body>
     <a class="skip-link" href="#start">Zum Inhalt springen</a>
@@ -137,7 +52,7 @@
                 <h1>Vom SPS‑Programmierer zum Softwareentwickler</h1>
                 <p class="lead">
                   Softwareentwicklung aus Leidenschaft
-                  <i class="fa-solid fa-gears"></i>
+                  <span aria-hidden="true">⚙</span>
                 </p>
               </div>
             </div>
@@ -145,13 +60,13 @@
               <!-- Diagonale Icon-Gruppe neben dem Text -->
               <div class="hero-icons" aria-hidden="true">
                 <span class="hero-icon hero-icon-factory hidden slide-up" title="Industriemaschinen">
-                  <i class="fa-solid fa-industry"></i>
+                  <span aria-hidden="true">▥</span>
                 </span>
                 <span class="hero-icon hero-icon-gear hidden slide-up" title="Workflow & Mechanik">
-                  <i class="fa-solid fa-gear"></i>
+                  <span aria-hidden="true">⚙</span>
                 </span>
                 <span class="hero-icon hero-icon-code hidden slide-up" title="Moderne Software">
-                  <i class="fa-solid fa-laptop-code"></i>
+                  <span aria-hidden="true">⌨</span>
                 </span>
                 <div class="hero-path hidden slide-up">
                   <span class="hero-step hero-step--plc">PLC&nbsp;Developer</span>
@@ -183,32 +98,32 @@
             <div class="about-img hidden">
               <figure class="portrait">
                 <img
-                src="images/portrait-jan-huelsbrink.jpg"
+
                 alt="Portrait von mir (Platzhalter)"
-                />
+                / width="1024" height="1536" src="images/optimized/portrait-jan-huelsbrink-1024-6eee8fd8b2d4.webp" srcset="images/optimized/portrait-jan-huelsbrink-640-b6495199bf96.webp 640w, images/optimized/portrait-jan-huelsbrink-1024-6eee8fd8b2d4.webp 1024w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="images/portrait-jan-huelsbrink.jpg">
                 <!-- <figcaption class="muted">Jan Hülsbrink</figcaption> -->
                 <div class="hero-cta"><a class="btn primary" href="#projekte">Zu meinen Projekten</a></div>
                 </figure>
               </div>
               <div class="about-content hidden slide-right">
                 <p>
-                  Nach meinem dualen Studium der Elektrotechnik – Automation und meiner bisherigen Tätigkeit als SPS-Programmierer 
-                  möchte ich meinen beruflichen Schwerpunkt künftig stärker in die Softwareentwicklung verlagern. 
+                  Nach meinem dualen Studium der Elektrotechnik – Automation und meiner bisherigen Tätigkeit als SPS-Programmierer
+                  möchte ich meinen beruflichen Schwerpunkt künftig stärker in die Softwareentwicklung verlagern.
                   Besonders interessieren mich die Konzeption und Entwicklung moderner Frontend- und Backend-Anwendungen.
                 </p>
-        
+
                 <p>
-                  Aus meiner beruflichen Erfahrung bringe ich ein gutes Verständnis für komplexe technische Systeme, strukturierte Problemlösung und die Entwicklung zuverlässiger 
+                  Aus meiner beruflichen Erfahrung bringe ich ein gutes Verständnis für komplexe technische Systeme, strukturierte Problemlösung und die Entwicklung zuverlässiger
                   Software mit. Meine Begeisterung für Softwareentwicklung hat sich zunächst durch eigene Projekte im Bereich Hausautomation und Mikrocontroller entwickelt.
                 </p>
-        
+
                 <p>
-                  Mittlerweile beschäftige ich mich intensiv mit der Entwicklung vollständiger Webanwendungen. 
-                  Dazu gehören ein Roadtrip-Planer mit interaktiver Karten- und Routenfunktion sowie eine Progressive Web App 
+                  Mittlerweile beschäftige ich mich intensiv mit der Entwicklung vollständiger Webanwendungen.
+                  Dazu gehören ein Roadtrip-Planer mit interaktiver Karten- und Routenfunktion sowie eine Progressive Web App
                   für Veranstaltungen. Dabei arbeite ich unter anderem mit C#, ASP.NET Core, Vue.js, JavaScript, PostgreSQL, REST-APIs und Docker.
                 </p>
-        
-                
+
+
               </div>
 
             <!-- <ul class="about-list" aria-label="Highlights">
@@ -231,7 +146,7 @@
           </header>
           <div class="statement-grid">
             <article class="card statement-card hidden slide-up">
-              <img class="statement-img" src="./images/mountain-hiking-nature.jpg" alt="Wandern in den Bergen – Verbindung von Natur und Freiheit" />
+              <img class="statement-img" alt="Wandern in den Bergen – Verbindung von Natur und Freiheit" / width="4032" height="3024" loading="lazy" decoding="async" src="images/optimized/mountain-hiking-nature-1920-2ed3729ab466.webp" srcset="images/optimized/mountain-hiking-nature-640-c21316e5e5a2.webp 640w, images/optimized/mountain-hiking-nature-1280-17301ed32d06.webp 1280w, images/optimized/mountain-hiking-nature-1920-2ed3729ab466.webp 1920w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="./images/mountain-hiking-nature.jpg">
               <h3>
                 <span aria-hidden="true">🌿</span>
                 <span>Zwischen Natur und Technologie</span>
@@ -240,7 +155,7 @@
               <p>Ich schätze offene Kommunikation, den Austausch mit erfahrenen Kollegen und die Möglichkeit, eigene Ideen einzubringen.</p>
             </article>
             <article class="card statement-card hidden slide-up">
-              <img class="statement-img" src="./images/electronics-prototyping.png" alt="Elektronik‑Prototyping – Technik mit Sinn" />
+              <img class="statement-img" alt="Elektronik‑Prototyping – Technik mit Sinn" / width="1536" height="1024" loading="lazy" decoding="async" src="images/optimized/electronics-prototyping-1536-16a081e3be37.webp" srcset="images/optimized/electronics-prototyping-640-8aa92a475181.webp 640w, images/optimized/electronics-prototyping-1280-f0eb6fde621c.webp 1280w, images/optimized/electronics-prototyping-1536-16a081e3be37.webp 1536w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="./images/electronics-prototyping.png">
               <h3>
                 <span aria-hidden="true">⚙️</span>
                 <span>Technik mit Sinn</span>
@@ -250,7 +165,7 @@
               <p>Ich möchte Software schaffen, die intuitiv ist und echten Mehrwert bietet.</p>
             </article>
             <article class="card statement-card hidden slide-up">
-              <img class="statement-img" src="./images/softwareBug2.png" alt="Code auf Bildschirm – moderne Softwareentwicklung" />
+              <img class="statement-img" alt="Code auf Bildschirm – moderne Softwareentwicklung" / width="1024" height="1024" loading="lazy" decoding="async" src="images/optimized/softwareBug2-1024-3ee36eaead81.webp" srcset="images/optimized/softwareBug2-640-319cd02546b9.webp 640w, images/optimized/softwareBug2-1024-3ee36eaead81.webp 1024w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="./images/softwareBug2.png">
               <h3>
                 <span aria-hidden="true">💻</span>
                 <span>Vom SPS- zum Softwareentwickler</span>
@@ -281,7 +196,7 @@
                 <div class="feature-block">
                   <div class="feature-content">
                     <header>
-                      <h3><i class="fa-solid fa-house-signal"></i> Smart Home &amp; Campersteuerung</h3>
+                      <h3><span aria-hidden="true">⌂</span> Smart Home &amp; Campersteuerung</h3>
                       <p class="muted">Individuelle IoT-Lösungen für Haus und Camper.</p>
                     </header>
                     <p>
@@ -297,18 +212,18 @@
                     </ul>
                   </div>
                   <div class="feature-imagesection">
-                    <img src="images/camper_dashboard_segmente.jpg" alt="Dashboard der smarten Campersteuerung">
+                    <img alt="Dashboard der smarten Campersteuerung" width="5076" height="4356" loading="lazy" decoding="async" src="images/optimized/camper_dashboard_segmente-1920-dd9b2a9675c8.webp" srcset="images/optimized/camper_dashboard_segmente-640-aa7e6cca6883.webp 640w, images/optimized/camper_dashboard_segmente-1280-685f1d8035af.webp 1280w, images/optimized/camper_dashboard_segmente-1920-dd9b2a9675c8.webp 1920w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="images/camper_dashboard_segmente.jpg">
                   </div>
                 </div>
               </article>
               <article class="feature project--photobox" data-project-index="1">
                 <div class="feature-block">
                   <div class="feature-imagesection">
-                    <img src="images/mobilphotobox.jpg" alt="Eventgalerie der Mobilphotobox auf dem Smartphone">
+                    <img alt="Eventgalerie der Mobilphotobox auf dem Smartphone" width="1080" height="2198" loading="lazy" decoding="async" src="images/optimized/mobilphotobox-1080-11594c4db9ba.webp" srcset="images/optimized/mobilphotobox-640-9e4ff111a9d2.webp 640w, images/optimized/mobilphotobox-1080-11594c4db9ba.webp 1080w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="images/mobilphotobox.jpg">
                   </div>
                   <div class="feature-content">
                     <header>
-                      <h3><i class="fa-solid fa-camera"></i> Mobilphotobox</h3>
+                      <h3><span aria-hidden="true">▣</span> Mobilphotobox</h3>
                       <p class="muted">Progressive Web App für Veranstaltungen.</p>
                     </header>
                     <p>
@@ -330,7 +245,7 @@
                 <div class="feature-block">
                   <div class="feature-content">
                     <header>
-                      <h3><i class="fa-solid fa-route"></i> Roadtrip Route Planner</h3>
+                      <h3><span aria-hidden="true">↗</span> Roadtrip Route Planner</h3>
                       <p class="muted">Full-Stack-Webanwendung zur interaktiven Reiseplanung.</p>
                     </header>
                     <p>
@@ -348,7 +263,7 @@
                     </div>
                   </div>
                   <div class="feature-imagesection">
-                    <img src="images/routeplannerdesktop.png" alt="Roadtrip Route Planner Web-App">
+                    <img alt="Roadtrip Route Planner Web-App" width="2398" height="1368" loading="lazy" decoding="async" src="images/optimized/routeplannerdesktop-1920-8e5d77e68a82.webp" srcset="images/optimized/routeplannerdesktop-640-a4de3b25273a.webp 640w, images/optimized/routeplannerdesktop-1280-6e571b404699.webp 1280w, images/optimized/routeplannerdesktop-1920-8e5d77e68a82.webp 1920w" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="images/routeplannerdesktop.png">
                   </div>
                 </div>
               </article>
@@ -384,7 +299,7 @@
             <div class="tech-grid">
 
               <article class="card tech-card hidden slide-up">
-                <h3><i class="fa-solid fa-server"></i> Backend</h3>
+                <h3><span aria-hidden="true">▤</span> Backend</h3>
 
                 <div class="tech-chips">
                   <span class="chip primary">C#</span>
@@ -396,7 +311,7 @@
               </article>
 
               <article class="card tech-card hidden slide-up">
-                <h3><i class="fa-solid fa-display"></i> Frontend</h3>
+                <h3><span aria-hidden="true">▣</span> Frontend</h3>
 
                 <div class="tech-chips">
                   <span class="chip primary">JavaScript</span>
@@ -409,7 +324,7 @@
               </article>
 
               <article class="card tech-card hidden slide-up">
-                <h3><i class="fa-solid fa-database"></i> Datenbanken</h3>
+                <h3><span aria-hidden="true">▥</span> Datenbanken</h3>
 
                 <div class="tech-chips">
                   <span class="chip primary">PostgreSQL</span>
@@ -418,7 +333,7 @@
               </article>
 
               <article class="card tech-card hidden slide-up">
-                <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools & IoT</h3>
+                <h3><span aria-hidden="true">⚒</span> Tools & IoT</h3>
 
                 <div class="tech-chips">
                   <span class="chip primary">Docker</span>
@@ -509,11 +424,11 @@
               <p class="closing-statement">
                 Mit jedem Projekt vertiefe ich meine Kenntnisse in der Softwareentwicklung und freue mich darauf, diesen Weg künftig in einem professionellen Entwicklungsteam fortzusetzen.
               </p>
-              
+
               <p class="closing-thankyou">
                 Vielen Dank, dass Sie sich die Zeit genommen haben, meine Bewerbung hier anzusehen.
               </p>
-    
+
               <div class="closing-feedback">
                 <p>
                   Geben Sie mir gern ein kurzes, vorläufiges Feedback <br> oder eine umfangreiche <a href="#kontakt">Antwort</a>.
@@ -529,7 +444,7 @@
           </div>
         </div>
       </section>
-      
+
       <section id="kontakt" class="section contact" aria-label="Kontakt">
         <div class="container">
           <header class="section-head">
@@ -548,7 +463,8 @@
                 <li><a href="https://www.linkedin.com/in/jan-h%C3%BClsbrink" target="_blank">LinkedIn</a></li>
               </ul>
             </div>
-            <form class="contact-form" aria-label="Kontaktformular">
+            <form class="contact-form" method="post" aria-label="Kontaktformular">
+              <noscript><p>Das Kontaktformular benötigt JavaScript. Bitte nutzen Sie stattdessen den direkten E-Mail-Link.</p></noscript>
               <div class="form-row">
                 <label for="f-name">Name</label>
                 <input id="f-name" name="name" type="text" placeholder="Ihr Name" required />
@@ -566,8 +482,9 @@
                 <label for="f-website">Website (leave blank)</label>
                 <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
               </div>
+              <p>Informationen zur Verarbeitung Ihrer Nachricht finden Sie im <a href="privacy.html#kontakt">Datenschutzhinweis zum Kontaktformular</a>.</p>
               <div class="form-actions">
-                <button class="btn primary" type="submit">Nachricht senden</button>
+                <button class="btn primary" type="submit" disabled>Nachricht senden</button>
               </div>
             </form>
           </div>
@@ -581,35 +498,41 @@
         <ul class="footer-links">
           <li><a href="#start">Nach oben</a></li>
           <li><a href="imprint.html" target="_blank">Impressum</a></li>
-          <li><a href="privacy.html" target="_blank">Datenschutz</a></li>
+          <li><a href="privacy.html">Datenschutz</a></li>
+          <li><button type="button" class="btn" id="privacy-settings">Datenschutzeinstellungen</button></li>
         </ul>
       </div>
     </footer>
 
-    <!-- GDPR Consent Banner -->
-    <div id="consent-banner" class="consent-banner" style="display: none;">
+    <p id="privacy-status" role="status" aria-live="polite"></p>
+    <!-- Optional analytics consent -->
+    <div id="consent-banner" class="consent-banner" role="region" aria-label="Datenschutzeinstellungen" hidden>
       <div class="consent-content">
         <h3>Cookie-Hinweis</h3>
         <p>
-          Wir verwenden Cookies, um zu verstehen, wie Sie unsere Website nutzen, und um Ihre Erfahrung zu verbessern.
-          Dies umfasst Analytik-Cookies, die uns helfen, den Website-Traffic und Nutzungsmuster zu analysieren.
-          Alle Daten sind anonymisiert und werden nur für die Dauer Ihrer Sitzung gespeichert (30 Minuten).
+          Mit Ihrer freiwilligen Zustimmung messen wir Seitenaufrufe, aktive Betrachtungszeit,
+          Scrolltiefe, Abschnittsnutzung und grobe Gerätekategorien. Die kurzlebige Sitzungskennung
+          ermöglicht pseudonyme Nutzungsdaten. Ohne Zustimmung findet diese Analyse nicht statt.
+          Rohdaten werden höchstens sieben Tage, Tagesstatistiken bis zu zwölf Monate aufbewahrt.
+          Sie können die Analyse jederzeit über Datenschutzeinstellungen deaktivieren.
+
         </p>
         <p>
           <a href="privacy.html" target="_blank">Lesen Sie unsere Datenschutzerklärung</a>
         </p>
         <div class="consent-buttons">
           <button id="consent-accept" class="consent-btn consent-accept">Akzeptieren</button>
-          <button id="consent-reject" class="consent-btn consent-reject">Ablehnen</button>
+          <button id="consent-reject" class="consent-btn consent-reject">Ablehnen / widerrufen</button>
         </div>
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="api-client.js?v=20261210-2" defer></script>
+    <script src="script.js?v=20261210-2" defer></script>
     <!-- Load consent banner BEFORE analytics -->
-    <script src="consent-banner.js"></script>
-    <script src="analytics.js"></script>
+    <script src="consent-banner.js?v=20261210-2" defer></script>
+    <script src="analytics.js?v=20261210-2" defer></script>
     <!-- Contact form handler with SMTP integration -->
-    <script src="contact-form.js"></script>
+    <script src="contact-form.js?v=20261210-2" defer></script>
   </body>
   </html>

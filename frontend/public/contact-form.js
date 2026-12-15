@@ -19,6 +19,7 @@ class ContactFormHandler {
     this.submitButton = this.form.querySelector('button[type="submit"]');
     this.createStatusMessage();
     this.attachEventListeners();
+    if (this.submitButton) this.submitButton.disabled = false;
   }
 
   createStatusMessage() {
@@ -57,8 +58,7 @@ class ContactFormHandler {
       name: formData.get('name')?.trim() || '',
       email: formData.get('email')?.trim() || '',
       message: formData.get('message')?.trim() || '',
-      honeyPot: formData.get('website')?.trim() || '', // Honeypot field
-      sendConfirmation: true
+      honeyPot: formData.get('website')?.trim() || ''
     };
 
     // Validate form data
@@ -81,17 +81,9 @@ class ContactFormHandler {
     this.setLoading(true);
 
     try {
-      const response = await fetch(this.apiEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(data)
-      });
+      const result = await PortfolioApi(this.apiEndpoint, { method: 'POST', body: JSON.stringify(data) });
 
-      const result = await response.json();
-
-      if (response.ok && result.success) {
+      if (result.success) {
         this.showStatus(
           result.message || 'Vielen Dank für Ihre Nachricht! Ich werde mich so schnell wie möglich bei Ihnen melden.',
           'success'
@@ -233,27 +225,9 @@ class QuickFeedbackHandler {
     this.button.textContent = 'Wird gesendet...';
 
     try {
-      // Get visitor info from browser
-      const visitorInfo = this.getVisitorInfo();
+      const result = await PortfolioApi(this.apiEndpoint, { method: 'POST', body: JSON.stringify({ honeyPot: '' }) });
 
-      // Send notification email
-      const response = await fetch(this.apiEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: 'Anonymer Besucher',
-          email: 'noreply@portfolio.com', // Placeholder email
-          message: `Ein Besucher hat die Bewerbung angesehen und auf "Bewerbung angesehen 👍" geklickt.\n\nBesucher-Informationen:\n${visitorInfo}`,
-          honeyPot: '',
-          sendConfirmation: false // Don't send confirmation to placeholder email
-        })
-      });
-
-      const result = await response.json();
-
-      if (response.ok && result.success) {
+      if (result.success) {
         this.showStatus('Vielen Dank für Ihr Feedback! 🎉', 'success');
         this.button.textContent = 'Feedback gesendet ✓';
 
@@ -281,35 +255,6 @@ class QuickFeedbackHandler {
     }
   }
 
-  getVisitorInfo() {
-    const now = new Date();
-    const info = [];
-
-    // Timestamp
-    info.push(`Zeitpunkt: ${now.toLocaleString('de-DE')}`);
-
-    // Browser info
-    if (navigator.userAgent) {
-      info.push(`Browser: ${navigator.userAgent}`);
-    }
-
-    // Screen resolution
-    if (window.screen) {
-      info.push(`Bildschirmauflösung: ${window.screen.width}x${window.screen.height}`);
-    }
-
-    // Language
-    if (navigator.language) {
-      info.push(`Sprache: ${navigator.language}`);
-    }
-
-    // Referrer
-    if (document.referrer) {
-      info.push(`Referrer: ${document.referrer}`);
-    }
-
-    return info.join('\n');
-  }
 
   showStatus(message, type) {
     if (!this.statusElement) return;
@@ -328,11 +273,11 @@ class QuickFeedbackHandler {
 // Initialize contact form and quick feedback when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
   // Always use nginx reverse proxy path
-  const apiEndpoint = '/portfolio/api/contact/submit';
+  const apiEndpoint = 'contact/submit';
 
   // Initialize the contact form handler
   new ContactFormHandler('.contact-form', apiEndpoint);
 
   // Initialize the quick feedback button
-  new QuickFeedbackHandler('#quick-feedback-btn', apiEndpoint);
+  new QuickFeedbackHandler('#quick-feedback-btn', 'feedback');
 });

@@ -123,107 +123,49 @@ window.addEventListener('wheel', (e) => {
   const root = doc.documentElement;
   const setTheme = (mode) => {
     root.setAttribute('data-theme', mode);
-    localStorage.setItem(key, mode);
+
     const icon = btnTheme?.querySelector('.theme-icon');
     if (icon) icon.textContent = mode === 'dark' ? '☾' : '☀︎';
   };
 
-  const saved = localStorage.getItem(key);
+  let saved = null;
+  try { saved = localStorage.getItem(key); } catch {}
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   setTheme(saved || (prefersDark ? 'dark' : 'light'));
 
   btnTheme?.addEventListener('click', () => {
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    const mode = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(mode);
+    try { localStorage.setItem(key, mode); } catch {}
   });
 })();
 
-// GitHub Repository Übersicht – stilvolle Karten
-(function () {
+// Project metadata is refreshed at build/maintenance time, never from GitHub by visitors.
+(() => {
   const container = document.getElementById('gh-repos');
   if (!container) return;
-
-  const user = container.getAttribute('data-github-user');
-  const max = parseInt(container.getAttribute('data-max') || '6', 10);
-  if (!user || user === 'data-github-user') {
-    container.innerHTML = '<p class="muted">Hinweis: Setze dein GitHub‑Nutzername in data-github-user, um Repos zu laden.</p>';
-    return;
-  }
-
-  const cacheKey = `gh-repos:${user}:${max}`;
-  const cache = localStorage.getItem(cacheKey);
-  if (cache) {
-    try {
-      const parsed = JSON.parse(cache);
-      if (Date.now() - parsed.t < 1000 * 60 * 60) { // 1h Cache
-        render(parsed.d);
-        return;
+  const fallback = document.createElement('a');
+  fallback.href = 'https://github.com/hlsb07'; fallback.target = '_blank'; fallback.rel = 'noopener noreferrer';
+  fallback.textContent = 'Weitere Projekte und Quellcode auf GitHub ansehen';
+  container.replaceChildren(fallback);
+  fetch(new URL('projects.json?v=20261210-2', document.currentScript.src), { credentials: 'omit' })
+    .then(r => { if (!r.ok) throw new Error('Project metadata unavailable'); return r.json(); })
+    .then(projects => {
+      const cards = [];
+      for (const project of projects.slice(0, 3)) {
+        const url = new URL(project.url);
+        if (url.protocol !== 'https:' || url.hostname !== 'github.com') continue;
+        const card = document.createElement('article'); card.className = 'github-featured-card';
+        const heading = document.createElement('h3'); const link = document.createElement('a');
+        link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = project.name;
+        heading.append(link);
+        const description = document.createElement('p'); description.className = 'repo-desc'; description.textContent = project.description;
+        const stats = document.createElement('p'); stats.textContent = `${project.language} · ${project.stars} Sterne`;
+        card.append(heading, description, stats); cards.push(card);
       }
-    } catch {}
-  }
-
-  fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=updated`, {
-    headers: {
-      'Accept': 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28'
-    }
-  })
-    .then((r) => {
-      if (!r.ok) throw new Error(`GitHub API Fehler: ${r.status}`);
-      return r.json();
-    })
-    .then((repos) => {
-      const list = repos
-        .filter((r) => !r.fork)
-        .sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0) || new Date(b.pushed_at) - new Date(a.pushed_at))
-        .slice(0, max)
-        .map((r) => ({
-          name: r.name,
-          html_url: r.html_url,
-          description: r.description,
-          language: r.language,
-          stars: r.stargazers_count,
-          homepage: r.homepage,
-          updated: r.pushed_at
-        }));
-      localStorage.setItem(cacheKey, JSON.stringify({ t: Date.now(), d: list }));
-      render(list);
-    })
-    .catch(() => {
-      container.innerHTML = '<p class="muted">Konnte GitHub‑Daten nicht laden. Bitte später erneut versuchen.</p>';
-    });
-
-  function render(list) {
-    if (!Array.isArray(list) || list.length === 0) {
-      container.innerHTML = '<p class="muted">Keine Repositories gefunden.</p>';
-      return;
-    }
-    container.innerHTML = list
-      .map((r) => card(r))
-      .join('');
-  }
-
-  function card(r) {
-    const updated = new Date(r.updated);
-    const upd = updated.toLocaleDateString(undefined, { year: 'numeric', month: 'short' });
-    const desc = r.description ? escapeHTML(r.description) : 'Ohne Beschreibung.';
-    const lang = r.language ? `<span class="repo-lang"><span class="repo-dot"></span>${escapeHTML(r.language)}</span>` : '';
-    const stars = r.stars ? `<span class="repo-stars"><span class="star">★</span> ${r.stars}</span>` : '';
-    const home = r.homepage ? `<a href="${escapeAttr(r.homepage)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>` : '';
-    return `
-      <article class="github-featured-card">
-        <div class="repo-head"><a href="${escapeAttr(r.html_url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(r.name)}</a></div>
-        <div class="repo-desc">${desc}</div>
-        <div class="repo-stats">${lang}${stars}${home}<span>Aktualisiert ${upd}</span></div>
-      </article>`;
-  }
-
-  function escapeHTML(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]));
-  }
-  function escapeAttr(s) { return escapeHTML(s).replace(/\n/g, ''); }
+      if (cards.length) container.replaceChildren(...cards, fallback);
+    }).catch(() => {});
 })();
-
-
 
 // Scroll Animations mit Intersection Observer
 (function () {

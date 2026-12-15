@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "scripts": {
+    "test:browser": "playwright test",
+    "assets:images": "node scripts/optimize-images.mjs",
+    "assets:projects": "node scripts/update-projects.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "sharp": "0.35.6"
+  }
+}

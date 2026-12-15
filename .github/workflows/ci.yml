@@ -1,0 +1,40 @@
+name: Portfolio checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: portfolio_test_ci
+          POSTGRES_USER: portfolio_test
+          POSTGRES_PASSWORD: local_test_only
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U portfolio_test -d portfolio_test_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PORTFOLIO_TEST_DATABASE: Host=localhost;Port=5432;Database=portfolio_test_ci;Username=portfolio_test;Password=local_test_only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: dotnet restore JobApplication.sln --locked-mode -warnaserror
+      - run: dotnet test JobApplication.sln --no-restore
+      - run: npm ci
+      - run: npm audit --audit-level=moderate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+      - run: docker build -t portfolio-backend:ci -f backend/Dockerfile .
+      - run: docker build -t portfolio-frontend:ci -f frontend/Dockerfile .

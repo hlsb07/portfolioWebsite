@@ -1332,3 +1332,94 @@ svg { vertical-align: middle; }
   }
 }
 
+
+
+      /* GDPR Consent Banner Styles */
+      .consent-banner {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #fff;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+        padding: 20px;
+        z-index: 10000;
+        border-top: 3px solid #667eea;
+      }
+
+      .consent-content {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .consent-content h3 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        color: #333;
+      }
+
+      .consent-content p {
+        margin: 0 0 15px 0;
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+      }
+
+      .consent-content a {
+        color: #667eea;
+        text-decoration: underline;
+      }
+
+      .consent-buttons {
+        display: flex;
+        gap: 10px;
+      }
+
+      .consent-btn {
+        padding: 12px 24px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .consent-accept {
+        background: #667eea;
+        color: white;
+      }
+
+      .consent-accept:hover {
+        background: #5568d3;
+      }
+
+      .consent-reject {
+        background: #e0e0e0;
+        color: #333;
+      }
+
+      .consent-reject:hover {
+        background: #d0d0d0;
+      }
+
+      @media (max-width: 768px) {
+        .consent-banner {
+          padding: 15px;
+        }
+
+        .consent-buttons {
+          flex-direction: column;
+        }
+
+        .consent-btn {
+          width: 100%;
+        }
+
+      }
+
+[hidden] { display: none !important; }
+.consent-accept, .consent-reject { background: #394aad; color: white; }
+button:focus-visible, a:focus-visible { outline: 3px solid #996400; outline-offset: 3px; }
+
+.consent-content a { color: #394aad; }

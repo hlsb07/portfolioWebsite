@@ -3,7 +3,7 @@ namespace PortfolioAnalytics.Models;
 /// <summary>
 /// Represents an anonymous browsing session (30-minute timeout)
 /// No cross-day tracking - each session is independent
-/// GDPR-compliant: stores only session UUID and coarse device info
+/// Legacy model retained only for migration compatibility.
 /// </summary>
 public class Session
 {

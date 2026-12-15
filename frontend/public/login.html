@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portfolio Statistik</title><link rel="stylesheet" href="admin.css?v=20261210-2"></head>
+<body><main><h1>Portfolio Statistik</h1><p id="status" role="status" aria-live="polite">Bitte anmelden.</p>
+<form id="login"><label for="password">Adminpasswort</label><input id="password" type="password" autocomplete="current-password" required maxlength="256">
+<label for="code">Authenticator-Code</label><input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required maxlength="6"><button>Anmelden</button></form>
+<section id="dashboard" hidden><div class="actions"><label for="period">Zeitraum</label><select id="period"><option value="week">Letzte sieben Tage</option><option value="today">Heute</option><option value="month">Letzte 30 Tage</option></select><button id="refresh">Aktualisieren</button><button id="logout">Abmelden</button></div>
+<p id="scope"></p><dl id="metrics"></dl><h2>Tagesverlauf</h2><table><thead><tr><th>Tag</th><th>Seitenansichten</th><th>Sitzungen</th></tr></thead><tbody id="trend"></tbody></table><h2>Gerätekategorien</h2><p>Kategorien mit weniger als fünf Sitzungen werden ausgeblendet.</p><ul id="devices"></ul><h2>Abschnittsnutzung</h2><p>Aufschlüsselung ab fünf Seitenansichten im Zeitraum.</p><ul id="sections"></ul></section>
+<p><a href="index.html">Zum Portfolio</a></p></main><script src="api-client.js?v=20261210-2" defer></script><script src="dashboard.js?v=20261210-2" defer></script></body></html>

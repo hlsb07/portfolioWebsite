@@ -1,0 +1,23 @@
+[
+  {
+    "name": "portfolioWebsite",
+    "url": "https://github.com/hlsb07/portfolioWebsite",
+    "description": "Portfolio Website from Jan Hülsbrink",
+    "language": "C#",
+    "stars": 0
+  },
+  {
+    "name": "roadtrip-route-planner",
+    "url": "https://github.com/hlsb07/roadtrip-route-planner",
+    "description": "Interactive route planner for Camper travels",
+    "language": "C#",
+    "stars": 0
+  },
+  {
+    "name": "digitalPhotoBox",
+    "url": "https://github.com/hlsb07/digitalPhotoBox",
+    "description": "Event photo sharing platform with QR access, PWA support, and MinIO storage.",
+    "language": "C#",
+    "stars": 0
+  }
+]

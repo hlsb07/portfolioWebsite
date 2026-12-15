@@ -56,7 +56,9 @@ bld/
 !**/packages/build/
 
 # Docker
+# Docker build exclusions are versioned at the repository root.
 **/.dockerignore
+!/.dockerignore
 
 # Database files
 *.db
@@ -103,3 +105,8 @@ node_modules/
 # Distribution
 dist/
 build/
+
+backend/**/publish/
+test-results/
+playwright-report/
+secrets/

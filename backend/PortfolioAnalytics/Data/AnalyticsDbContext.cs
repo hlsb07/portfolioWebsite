@@ -5,7 +5,7 @@ namespace PortfolioAnalytics.Data;
 
 /// <summary>
 /// Database context for portfolio analytics
-/// Handles session-based, GDPR-compliant tracking with data retention policies
+/// Archived schema for historical migrations; not used by the running API.
 /// </summary>
 public class AnalyticsDbContext : DbContext
 {

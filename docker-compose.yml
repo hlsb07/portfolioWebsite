@@ -1,62 +1,77 @@
 services:
-  # PostgreSQL Database
   portfolio-postgres:
     image: postgres:16-alpine
-    container_name: portfolio-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: portfolio_analytics
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-    ports:
-      - "5433:5432"  # External port 5433 to avoid conflict with your existing DB on 5432
-    networks:
-      - proxy-network
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    networks: [database]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      test: [CMD-SHELL, pg_isready -U postgres -d portfolio_analytics]
       interval: 10s
       timeout: 5s
       retries: 5
-
-  # Backend API (ASP.NET Core)
   backend:
+    image: portfolio-backend:local
     build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: portfolio-backend
+      context: .
+      dockerfile: backend/Dockerfile
     restart: unless-stopped
     environment:
-      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
-      ConnectionStrings__DefaultConnection: "Host=portfolio-postgres;Database=portfolio_analytics;Username=postgres;Password=${POSTGRES_PASSWORD}"
-      Analytics__ServerSecret: ${ANALYTICS_SERVER_SECRET:-CHANGE_THIS_TO_A_RANDOM_SECRET}
-      ANALYTICS_PASSWORD: ${ANALYTICS_PASSWORD:-change-me-in-production}
-      SMTP_HOST: ${SMTP_HOST}
-      SMTP_PORT: ${SMTP_PORT}
-      SMTP_USERNAME: ${SMTP_USERNAME}
-      SMTP_PASSWORD: ${SMTP_PASSWORD}
-      SMTP_SENDER_NAME: ${SMTP_SENDER_NAME}
-      SMTP_RECIPIENT_EMAIL: ${SMTP_RECIPIENT_EMAIL}
-      SMTP_ENABLE_SSL: ${SMTP_ENABLE_SSL}
-    ports:
-      - "5000:8080"
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Host=portfolio-postgres;Database=portfolio_analytics;Username=portfolio_app;Password=${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
+      Site__PublicPath: /portfolio
+      Site__KeysPath: /var/lib/portfolio/keys
+      Site__KnownProxies__0: ${NGINX_PROXY_IP:?Set exact trusted Nginx container IP}
+      Site__MailEnabled: ${MAIL_ENABLED:-false}
+      Site__ReportsEnabled: ${REPORTS_ENABLED:-false}
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_RECIPIENT_EMAIL: ${SMTP_RECIPIENT_EMAIL:-}
+    volumes: [data_protection:/var/lib/portfolio/keys]
+    read_only: true
+    tmpfs: [/tmp:size=64m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: local
+      options: {max-size: 10m, max-file: "3"}
+    mem_limit: 512m
+    pids_limit: 128
     depends_on:
-      portfolio-postgres:
-        condition: service_healthy
-    networks:
-      - proxy-network
-    healthcheck:
-      test: ["CMD-SHELL", "curl -f http://localhost:8080/health || exit 1"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 40s
+      portfolio-postgres: {condition: service_healthy}
+    networks: [database, proxy-network]
+  maintenance:
+    image: portfolio-backend:local
+    profiles: [maintenance]
+    environment:
+      ConnectionStrings__DefaultConnection: Host=portfolio-postgres;Database=portfolio_analytics;Username=portfolio_migrator;Password=${MIGRATOR_DB_PASSWORD:?Set MIGRATOR_DB_PASSWORD}
+      Site__KeysPath: /var/lib/portfolio/keys
+      Site__AdminPasswordHash: ${ADMIN_PASSWORD_HASH:-}
+      Site__AdminAuthenticatorKey: ${ADMIN_AUTHENTICATOR_KEY:-}
+    volumes: [data_protection:/var/lib/portfolio/keys]
+    command: [--migrate]
+    networks: [database]
+  db-provision:
+    image: postgres:16-alpine
+    profiles: [maintenance]
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?Set MIGRATOR_DB_PASSWORD}
+    volumes: [./deployment/provision.sql:/provision.sql:ro]
+    command: [psql, -h, portfolio-postgres, -U, postgres, -d, portfolio_analytics, -v, ON_ERROR_STOP=1, -f, /provision.sql]
+    networks: [database]
 
 networks:
+  database:
+    internal: true
   proxy-network:
     external: true
-
 volumes:
   postgres_data:
-    driver: local
+  data_protection:
