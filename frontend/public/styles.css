@@ -1333,6 +1333,9 @@ svg { vertical-align: middle; }
   }
 }
 
+/* The project slide is scroll-driven (user-initiated), so it intentionally stays
+   active with prefers-reduced-motion: every browser shows the same slide. */
+
 
 
       /* GDPR Consent Banner Styles */

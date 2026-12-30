@@ -29,7 +29,15 @@ function isAtSectionStart(section) {
   return rect.top >= -2;
 }
 
+// Evaluated per event, so changing the OS setting or the window size takes effect immediately.
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+const mobileLayoutQuery = window.matchMedia('(max-width: 768px)');
+
 window.addEventListener('wheel', (e) => {
+  // With reduced motion the browser disables smooth scrolling, so section snapping
+  // would turn into hard jumps. Keep native scrolling there and on mobile.
+  if (reducedMotionQuery.matches || mobileLayoutQuery.matches) return;
+
   const currentSection = sections[currentIndex];
 
   // Projekte & GitHub normal scrollen lassen
@@ -376,18 +384,8 @@ window.addEventListener('wheel', (e) => {
 
   if (!projectsSection || !projectsContainer || projects.length === 0) return;
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobileLayout = window.matchMedia('(max-width: 768px)');
-
-  if (prefersReducedMotion.matches || mobileLayout.matches) {
-    // For reduced motion or small screens, just stack the projects
-    projects.forEach((project, index) => {
-      project.classList.remove('project-prev', 'project-active', 'project-next');
-      project.classList.add(index === 0 ? 'project-active' : 'project-next');
-    });
-    return;
-  }
-
+  // Always track the active project: on mobile the CSS stacks all projects regardless
+  // of these classes, and with reduced motion the CSS cross-fades instead of sliding.
   let ticking = false;
 
   function getCurrentProject() {
