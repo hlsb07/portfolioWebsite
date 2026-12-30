@@ -61,7 +61,10 @@ services:
     tmpfs: [/tmp:size=64m]
     depends_on:
       migrate: {condition: service_completed_successfully}
-    networks: [database, proxy-network]
+    networks:
+      database: {}
+      # Same DNS name the nginx location template uses in production.
+      proxy-network: {aliases: [portfolio-backend]}
 
   frontend:
     image: portfolio-frontend:dev

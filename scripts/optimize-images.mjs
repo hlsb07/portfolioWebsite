@@ -29,7 +29,7 @@ for (const match of [...html.matchAll(/<img\b[^>]*>/gs)]) {
   }
   optimizedBytes += variants.at(-1).bytes;
   let replacement = tag.replace(/\s(?:src|srcset|sizes|data-original-src)="[^"]*"/g, '');
-  replacement = replacement.replace(/>$/, ` src="${variants.at(-1).url}" srcset="${variants.map(v => `${v.url} ${v.width}w`).join(', ')}" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="${original}">`);
+  replacement = replacement.replace(/\s*\/?>$/, ` src="${variants.at(-1).url}" srcset="${variants.map(v => `${v.url} ${v.width}w`).join(', ')}" sizes="(max-width: 768px) 100vw, 60vw" data-original-src="${original}">`);
   html = html.replace(tag, replacement);
 }
 await writeFile(htmlPath, html);

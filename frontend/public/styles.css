@@ -56,7 +56,8 @@ body {
   margin-inline: auto;
 }
 
-img { max-width: 100%; display: block; }
+/* height:auto keeps width/height attributes (CLS hints) from forcing pixel heights */
+img { max-width: 100%; height: auto; display: block; }
 svg { vertical-align: middle; }
 
 /* Accessibility */

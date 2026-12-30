@@ -1,6 +1,11 @@
+# Pin the project name: keeps the existing volume portfolio_postgres_data
+# regardless of the directory compose is started from.
+name: portfolio
+
 services:
   portfolio-postgres:
     image: postgres:16-alpine
+    container_name: portfolio-postgres
     restart: unless-stopped
     environment:
       POSTGRES_DB: portfolio_analytics
@@ -15,6 +20,8 @@ services:
       retries: 5
   backend:
     image: portfolio-backend:local
+    # Unique DNS name in the shared proxy-network (nginx: portfolio-backend:8080).
+    container_name: portfolio-backend
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -22,7 +29,9 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ConnectionStrings__DefaultConnection: Host=portfolio-postgres;Database=portfolio_analytics;Username=portfolio_app;Password=${APP_DB_PASSWORD:?Set APP_DB_PASSWORD}
-      Site__PublicPath: /portfolio
+      # Public URL path as the BROWSER sees it (cookie paths). The VPS maps
+      # https://portfolio.jan-huelsbrink.de/ to /portfolio/ on the homeserver, so: empty.
+      Site__PublicPath: ""
       Site__KeysPath: /var/lib/portfolio/keys
       Site__KnownProxies__0: ${NGINX_PROXY_IP:?Set exact trusted Nginx container IP}
       Site__MailEnabled: ${MAIL_ENABLED:-false}
