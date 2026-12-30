@@ -168,8 +168,7 @@ window.addEventListener('wheel', (e) => {
         link.href = url.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; link.textContent = project.name;
         heading.append(link);
         const description = document.createElement('p'); description.className = 'repo-desc'; description.textContent = project.description;
-        const stats = document.createElement('p'); stats.textContent = `${project.language} · ${project.stars} Sterne`;
-        card.append(heading, description, stats); cards.push(card);
+        card.append(heading, description); cards.push(card);
       }
       if (cards.length) container.replaceChildren(...cards, fallback);
     }).catch(() => {});
